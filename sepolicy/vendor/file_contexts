@@ -1,0 +1,2 @@
+# Vendor file_contexts for Redmi 14C 4G (lake / pond) - MT6768
+/vendor/bin/hw/android\.hardware\.boot-service\.mtk    u:object_r:hal_bootctl_default_exec:s0
