@@ -130,3 +130,6 @@ DEVICE_MATRIX_FILE += $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
 
 # Offline charging
 BOARD_CHARGER_ENABLE_SUSPEND := true
+
+# Allow ELF prebuilts in vendor PRODUCT_COPY_FILES (lake-vendor.mk)
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
