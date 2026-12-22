@@ -22,7 +22,6 @@ AB_OTA_PARTITIONS += \
     system_dlkm \
     vbmeta \
     vbmeta_system \
-    vbmeta_vendor
 
 # Architecture
 TARGET_ARCH := arm64
