@@ -25,7 +25,7 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.default_recovery
 
 # Properties
-TARGET_VENDOR_PROP += $(LOCAL_PATH)/vendor.prop
+TARGET_VENDOR_PROP += device/xiaomi/lake/vendor.prop
 
 # Rootdir (stock init rc files, fstab, ueventd)
 PRODUCT_COPY_FILES += \
