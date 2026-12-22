@@ -21,7 +21,6 @@ AB_OTA_POSTINSTALL_CONFIG += \
 
 # Boot control
 PRODUCT_PACKAGES += \
-    android.hardware.boot-service.default \
     android.hardware.boot-service.default_recovery
 
 # Properties
