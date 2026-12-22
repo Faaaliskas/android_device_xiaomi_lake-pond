@@ -1,0 +1,11 @@
+# Recovery init for Redmi 14C 4G / Poco C75 4G / Redmi A3 Pro (lake / pond) - MT6768
+on init
+    setprop sys.usb.configfs 1
+    setprop sys.usb.controller "musb-hdrc"
+    setprop sys.usb.ffs.aio_compat 1
+
+on fs
+    install_keyring
+
+on boot
+    setprop sys.usb.config adb

@@ -63,3 +63,6 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Inherit vendor blobs when available
 $(call inherit-product-if-exists, vendor/xiaomi/lake/lake-vendor.mk)
+
+# Overlays
+DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay

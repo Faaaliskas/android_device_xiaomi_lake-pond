@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Side fingerprint sensor location hint -->
+    <bool name="config_show_side_fps_auth_hint">true</bool>
+</resources>
