@@ -61,6 +61,7 @@ jobs:
           cd "$GITHUB_WORKSPACE/android"
           git clone --depth=1 https://github.com/Faaaliskas/android_device_xiaomi_lake-pond.git device/xiaomi/lake
           git clone --depth=1 https://github.com/Faaaliskas/Lake-Pond_kernel_source.git kernel/xiaomi/lake
+          git clone --depth=1 https://github.com/Faaaliskas/android_vendor_xiaomi_lake-pond.git vendor/xiaomi/lake
 
       - name: Build Target
         run: |
