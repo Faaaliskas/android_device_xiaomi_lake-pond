@@ -6,6 +6,9 @@
 
 LOCAL_PATH := device/xiaomi/lake
 
+# Shipping API level (matches stock OS3.0.307.0.WGTMIXM vendor SDK 35)
+PRODUCT_SHIPPING_API_LEVEL := 35
+
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 

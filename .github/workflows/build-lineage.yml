@@ -6,7 +6,7 @@ on:
       lineage_branch:
         description: "LineageOS branch (e.g. lineage-22.1 / lineage-22.2)"
         required: true
-        default: "lineage-22.1"
+        default: "lineage-24.0"
       build_target:
         description: "Make target (bootimage / vendorbootimage / recoveryimage / bacon)"
         required: true
@@ -59,7 +59,7 @@ jobs:
       - name: Clone lake/pond Device & Kernel Trees
         run: |
           cd "$GITHUB_WORKSPACE/android"
-          git clone --depth=1 https://github.com/Faaaliskas/android_device_xiaomi_lake-pond.git device/xiaomi/lake
+          git clone --depth=1 -b lineage-24.0 https://github.com/Faaaliskas/android_device_xiaomi_lake-pond.git device/xiaomi/lake
           git clone --depth=1 https://github.com/Faaaliskas/Lake-Pond_kernel_source.git kernel/xiaomi/lake
           git clone --depth=1 https://github.com/Faaaliskas/android_vendor_xiaomi_lake-pond.git vendor/xiaomi/lake
 
