@@ -10,3 +10,4 @@ ro.hardware.wechat=beanpod
 ro.hardware.kmsetkey=beanpod
 ro.hardware.gatekeeper=beanpod
 ro.hardware.wlan.dbs=0
+ro.charger.enable_suspend=true

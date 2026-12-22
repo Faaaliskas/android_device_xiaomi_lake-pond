@@ -72,3 +72,9 @@ TARGET_SCREEN_HEIGHT := 1640
 TARGET_SCREEN_WIDTH := 720
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xhdpi
+
+# Offline charging (charger mode)
+PRODUCT_PACKAGES += \
+    charger_res_images \
+    android.hardware.health-service.example \
+    android.hardware.health-service.example_recovery
