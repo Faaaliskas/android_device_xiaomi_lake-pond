@@ -1,0 +1,79 @@
+name: Build LineageOS (lake/pond)
+
+on:
+  workflow_dispatch:
+    inputs:
+      lineage_branch:
+        description: "LineageOS branch (e.g. lineage-22.1 / lineage-22.2)"
+        required: true
+        default: "lineage-22.1"
+      build_target:
+        description: "Make target (bootimage / vendorbootimage / recoveryimage / bacon)"
+        required: true
+        default: "vendorbootimage"
+      build_type:
+        description: "Build type (userdebug / user / eng)"
+        required: true
+        default: "userdebug"
+
+jobs:
+  build:
+    name: Build LineageOS for lake/pond
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+
+    steps:
+      - name: Maximize Available Disk Space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/local/share/chromium
+          sudo swapoff -a || true
+          sudo rm -f /mnt/swapfile || true
+          df -h
+
+      - name: Install Build Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison build-essential ccache curl flex g++-multilib gcc-multilib \
+            git git-lfs gnupg gperf imagemagick lib32readline-dev lib32z1-dev \
+            libelf-dev liblz4-tool libncurses-dev libssl-dev libxml2 \
+            libxml2-utils lzop pngcrush python3 python-is-python3 rsync \
+            schedtool squashfs-tools xsltproc zip zlib1g-dev
+
+      - name: Setup repo tool
+        run: |
+          mkdir -p "$HOME/bin"
+          curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o "$HOME/bin/repo"
+          chmod a+x "$HOME/bin/repo"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Initialize & Sync LineageOS Sources
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/android"
+          cd "$GITHUB_WORKSPACE/android"
+          git config --global user.name "Faaaliskas"
+          git config --global user.email "Faaaliskas@users.noreply.github.com"
+          repo init -u https://github.com/LineageOS/android.git -b "${{ github.event.inputs.lineage_branch }}" --git-lfs --depth=1
+          repo sync -c -j"$(nproc)" --force-sync --no-clone-bundle --no-tags
+
+      - name: Clone lake/pond Device & Kernel Trees
+        run: |
+          cd "$GITHUB_WORKSPACE/android"
+          git clone --depth=1 https://github.com/Faaaliskas/android_device_xiaomi_lake-pond.git device/xiaomi/lake
+          git clone --depth=1 https://github.com/Faaaliskas/Lake-Pond_kernel_source.git kernel/xiaomi/lake
+
+      - name: Build Target
+        run: |
+          cd "$GITHUB_WORKSPACE/android"
+          source build/envsetup.sh
+          lunch "lineage_lake-${{ github.event.inputs.build_type }}"
+          mka -j"$(nproc)" "${{ github.event.inputs.build_target }}"
+
+      - name: Upload Build Output
+        uses: actions/upload-artifact@v4
+        with:
+          name: lineage-lake-${{ github.event.inputs.build_target }}
+          path: |
+            android/out/target/product/lake/*.img
+            android/out/target/product/lake/lineage-*.zip
+          if-no-files-found: warn
