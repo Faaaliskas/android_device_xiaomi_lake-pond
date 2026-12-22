@@ -53,11 +53,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(foreach f,$(wildcard $(LOCAL_PATH)/configs/permissions/*.xml),$(f):$(TARGET_COPY_OUT_VENDOR)/etc/permissions/$(notdir $(f)))
 
-# VINTF manifests
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/vintf/manifest.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest.xml \
-    $(LOCAL_PATH)/configs/vintf/compatibility_matrix.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/compatibility_matrix.xml \
-    $(foreach f,$(wildcard $(LOCAL_PATH)/configs/vintf/manifest/*.xml),$(f):$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/$(notdir $(f)))
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \

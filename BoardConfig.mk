@@ -125,7 +125,7 @@ TARGET_USERIMAGES_USE_F2FS := true
 TARGET_SCREEN_DENSITY := 320
 
 # VINTF
-DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/configs/vintf/manifest.xml
+DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/configs/vintf/manifest.xml $(sort $(wildcard $(DEVICE_PATH)/configs/vintf/manifest/*.xml))
 DEVICE_MATRIX_FILE += $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
 
 # Offline charging
