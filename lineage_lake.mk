@@ -25,3 +25,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="vnd_lake-user 15 OS3.0.307.0.WGTMIXM release-keys" \
     BuildFingerprint=Redmi/lake/lake:15/OS3.0.307.0.WGTMIXM/OS3.0.307.0.WGTMIXM:user/release-keys
+
+# Maintainer
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.lineage.maintainer=visEXE
