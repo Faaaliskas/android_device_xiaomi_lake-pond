@@ -1,0 +1,38 @@
+# Helper Makefile for building LineageOS for Redmi 14C 4G / POCO C75 4G / Redmi A3 Pro (lake/pond)
+# Run from the root of your LineageOS source tree, e.g.:
+#   make -f device/xiaomi/lake/Makefile.lineage bacon
+
+DEVICE          ?= lake
+BUILD_TYPE      ?= userdebug
+LUNCH_TARGET    ?= lineage_$(DEVICE)-$(BUILD_TYPE)
+JOBS            ?= $(shell nproc)
+STOCK_EXTRACTED ?= /home/falisk/CRB-Linux/Projects/lake_stockk/extracted
+
+.PHONY: help extract bacon bootimage vendorbootimage recoveryimage clean
+
+help:
+	@echo "LineageOS build helpers for $(DEVICE) (pond):"
+	@echo "  extract         - Run extract-files.sh from STOCK_EXTRACTED"
+	@echo "  bacon           - Build full LineageOS flashable zip"
+	@echo "  bootimage       - Build boot.img"
+	@echo "  vendorbootimage - Build vendor_boot.img"
+	@echo "  recoveryimage   - Build recovery image"
+	@echo "  clean           - Run mka clean"
+
+extract:
+	cd device/xiaomi/$(DEVICE) && ./extract-files.sh "$(STOCK_EXTRACTED)"
+
+bacon:
+	bash -lc 'source build/envsetup.sh && lunch $(LUNCH_TARGET) && mka -j$(JOBS) bacon'
+
+bootimage:
+	bash -lc 'source build/envsetup.sh && lunch $(LUNCH_TARGET) && mka -j$(JOBS) bootimage'
+
+vendorbootimage:
+	bash -lc 'source build/envsetup.sh && lunch $(LUNCH_TARGET) && mka -j$(JOBS) vendorbootimage'
+
+recoveryimage:
+	bash -lc 'source build/envsetup.sh && lunch $(LUNCH_TARGET) && mka -j$(JOBS) recoveryimage'
+
+clean:
+	bash -lc 'source build/envsetup.sh && lunch $(LUNCH_TARGET) && mka clean'
