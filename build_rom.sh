@@ -10,7 +10,7 @@
 
 set -euo pipefail
 
-BRANCH="${LINEAGE_BRANCH:-lineage-24.0}"
+BRANCH="${LINEAGE_BRANCH:-lineage-24.2}"
 BUILD_TYPE="${BUILD_TYPE:-userdebug}"
 TARGET="${1:-bacon}"
 WORKDIR="${WORKDIR:-$PWD/lineage-lake}"
@@ -71,7 +71,7 @@ sync_repo() {
 }
 
 if [ ! -d "device/xiaomi/lake/.git" ]; then
-    git clone --depth=1 -b lineage-24.0 "https://github.com/Faaaliskas/android_device_xiaomi_lake-pond.git" "device/xiaomi/lake"
+    git clone --depth=1 -b lineage-24.2 "https://github.com/Faaaliskas/android_device_xiaomi_lake-pond.git" "device/xiaomi/lake"
 else
     git -C "device/xiaomi/lake" pull --ff-only || true
 fi

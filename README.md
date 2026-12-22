@@ -5,7 +5,7 @@ AOSP / LineageOS device tree for:
 - **POCO C75 4G** (`lake` / `pond`)
 - **Redmi A3 Pro** (`lake` / `pond`)
 
-(MediaTek MT6768, LineageOS 24.0 / Android 17 target, vendor SDK 35, GKI 6.6)
+(MediaTek MT6768, LineageOS 24.2 / Android 17 target, vendor SDK 35, GKI 6.6)
 
 ## Stock Firmware Source
 - **Incremental:** `OS3.0.307.0.WGTMIXM`
