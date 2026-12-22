@@ -72,19 +72,7 @@ sync_repo() {
 
 sync_repo "https://github.com/Faaaliskas/android_device_xiaomi_lake-pond.git" "device/xiaomi/lake"
 sync_repo "https://github.com/Faaaliskas/android_vendor_xiaomi_lake-pond.git" "vendor/xiaomi/lake"
-sync_repo "https://github.com/Faaaliskas/android_kernel_xiaomi_lake-pond.git" "kernel/xiaomi/lake-builder"
-
-# 6. Populate FULL Android 15 GKI 6.6 kernel source + stock config + ABI lists + patches
-if [ ! -d "kernel/xiaomi/lake/.git" ]; then
-    git clone --depth=1 -b android15-6.6 https://android.googlesource.com/kernel/common.git "kernel/xiaomi/lake"
-fi
-python3 "kernel/xiaomi/lake-builder/patches/apply_patches.py" "kernel/xiaomi/lake"
-cp "kernel/xiaomi/lake-builder/configs/abi_gki_aarch64_xiaomi" "kernel/xiaomi/lake/android/abi_gki_aarch64_xiaomi"
-cp "kernel/xiaomi/lake-builder/configs/abi_gki_aarch64_mtk" "kernel/xiaomi/lake/android/abi_gki_aarch64_mtk"
-cp "kernel/xiaomi/lake-builder/configs/lake_stock.config" "kernel/xiaomi/lake/arch/arm64/configs/lake_defconfig"
-sed -i 's/^CONFIG_TRIM_UNUSED_KSYMS=y/# CONFIG_TRIM_UNUSED_KSYMS is not set/' "kernel/xiaomi/lake/arch/arm64/configs/lake_defconfig"
-sed -i 's/^CONFIG_MODULE_SIG_FORCE=y/# CONFIG_MODULE_SIG_FORCE is not set/' "kernel/xiaomi/lake/arch/arm64/configs/lake_defconfig"
-sed -i 's/^CONFIG_MODULE_SIG_ALL=y/# CONFIG_MODULE_SIG_ALL is not set/' "kernel/xiaomi/lake/arch/arm64/configs/lake_defconfig"
+sync_repo "https://github.com/Faaaliskas/android_kernel_xiaomi_lake-pond.git" "kernel/xiaomi/lake"
 
 # 7. Build!
 set +u
