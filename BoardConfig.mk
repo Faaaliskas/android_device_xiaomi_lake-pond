@@ -17,7 +17,6 @@ AB_OTA_PARTITIONS += \
     system_ext \
     vendor \
     product \
-    mi_ext \
     vendor_dlkm \
     odm_dlkm \
     system_dlkm \
@@ -82,7 +81,6 @@ BOARD_MAIN_PARTITION_LIST := \
     system_ext \
     vendor \
     product \
-    mi_ext \
     vendor_dlkm \
     odm_dlkm \
     system_dlkm
@@ -92,7 +90,6 @@ BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := erofs
-BOARD_MI_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_ODM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
