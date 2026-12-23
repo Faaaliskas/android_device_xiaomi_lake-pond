@@ -1,0 +1,7 @@
+# Ensure hwservicemanager.disabled is explicitly set for Android 17 vold/keystore2
+on early-init
+    setprop hwservicemanager.disabled false
+
+on init
+    setprop hwservicemanager.disabled false
+    start hwservicemanager

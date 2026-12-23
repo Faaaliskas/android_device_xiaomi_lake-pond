@@ -75,3 +75,10 @@ PRODUCT_PACKAGES += \
     charger_res_images \
     android.hardware.health-service.example \
     android.hardware.health-service.example_recovery
+
+# Legacy HIDL support (required by stock Keymaster 4.1 beanpod HAL)
+PRODUCT_PACKAGES += \
+    hwservicemanager
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/init/hwservicemanager_fix.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/hwservicemanager_fix.rc
