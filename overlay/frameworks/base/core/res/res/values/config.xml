@@ -16,6 +16,10 @@
     <!-- Double tap to wake -->
     <bool name="config_supportDoubleTapWake">true</bool>
 
+    <!-- Refresh rate defaults (panel supports 60 / 90 / 120 Hz) -->
+    <integer name="config_defaultRefreshRate">60</integer>
+    <integer name="config_defaultPeakRefreshRate">120</integer>
+
     <!-- Device has a side-mounted capacitive fingerprint sensor (silead GSL6193a) -->
     <bool name="config_is_powerbutton_fps">true</bool>
     <bool name="config_fingerprintSupportsGestures">false</bool>
