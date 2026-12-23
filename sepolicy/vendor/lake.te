@@ -1,17 +1,9 @@
-# Vendor SELinux rules collected from real hardware bringup (OS3.0.307.0.WGTMIXM)
-# Only types verified present in AOSP/LineageOS 24 vendor_sepolicy.conf are active.
+# Vendor SELinux rules collected from real hardware Enforcing test (OS3.0.307.0.WGTMIXM)
 
+# Custom device label for Xiaomi event node (/dev/miev)
+type miev_device, dev_type;
+
+allow hal_fingerprint_default miev_device:chr_file { getattr open read write };
 allow hal_fingerprint_default sysfs_batteryinfo:dir { search };
 allow hal_graphics_composer_default sysfs_leds:file { open read write };
-
-# Reference MTK-domain / stock-only-type denials (re-enable once vendor sepolicy types are imported):
-# allow ccci_mdinit sysfs_memory:dir { search };
-# allow fuelgauged_nvram sysfs_dt_firmware_android:dir { search };
-# allow fuelgauged_nvram sysfs_dt_firmware_android:file { getattr open read };
-# allow hal_fingerprint_default device:chr_file { open write }; # /dev/miev
-# allow hal_fingerprint_default sysfs_battery_supply:dir { search };
-# allow hal_fingerprint_default sysfs_battery_supply:file { open read };
-# allow hal_nfc_default sysfs_soc:dir { search };
-# allow hal_nfc_default sysfs_soc:file { getattr open read };
-# allow mtk_hal_power thermal_data_file:dir { read search watch };
-# allow nvram_daemon sysfs_dt_firmware_android:file { getattr open read };
+allow system_suspend sysfs_batteryinfo:file { open read };
