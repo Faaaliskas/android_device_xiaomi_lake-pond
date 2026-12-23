@@ -132,3 +132,6 @@ BOARD_CHARGER_ENABLE_SUSPEND := true
 
 # Allow ELF prebuilts in vendor PRODUCT_COPY_FILES (lake-vendor.mk)
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
+# Vendor HAL compatibility matrix (MediaTek / Xiaomi / Microtrust)
+DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/configs/vintf/device_framework_matrix.xml
