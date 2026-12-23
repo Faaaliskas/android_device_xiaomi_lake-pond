@@ -11,3 +11,5 @@ ro.hardware.kmsetkey=beanpod
 ro.hardware.gatekeeper=beanpod
 ro.hardware.wlan.dbs=0
 ro.charger.enable_suspend=true
+ro.sf.lcd_density=303
+ro.vendor.fingerprint.sideCap=true

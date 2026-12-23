@@ -121,8 +121,8 @@ TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 
-# Display (Redmi 14C 4G / POCO C75 4G / Redmi A3 Pro - 720x1640 HD+)
-TARGET_SCREEN_DENSITY := 320
+# Display (Redmi 14C 4G / POCO C75 4G / Redmi A3 Pro - 720x1640 HD+, ~380dp sw)
+TARGET_SCREEN_DENSITY := 303
 
 # VINTF
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/configs/vintf/manifest.xml $(sort $(wildcard $(DEVICE_PATH)/configs/vintf/manifest/*.xml))
