@@ -10,8 +10,8 @@
     <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.4</item>
 
     <!-- Display waterdrop cutout (68px height on 720x1640 panel) -->
-    <string translatable="false" name="config_mainBuiltInDisplayCutout">M -36,0 L -36,68 L 36,68 L 36,0 Z</string>
-    <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">M -38,0 C -26,0 -24,68 0,68 C 24,68 26,0 38,0 Z</string>
+    <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
 
     <!-- Double tap to wake -->
     <bool name="config_supportDoubleTapWake">true</bool>
