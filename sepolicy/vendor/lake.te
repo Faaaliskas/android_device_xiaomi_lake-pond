@@ -1,0 +1,18 @@
+# Vendor SELinux rules collected from real hardware bringup (OS3.0.307.0.WGTMIXM)
+# Only standard AOSP HAL domains are active here to avoid undefined MTK type errors
+# during LineageOS compilation.
+
+allow hal_fingerprint_default sysfs_battery_supply:dir { search };
+allow hal_fingerprint_default sysfs_battery_supply:file { open read };
+allow hal_fingerprint_default sysfs_batteryinfo:dir { search };
+allow hal_graphics_composer_default sysfs_led:file { open read write };
+allow hal_nfc_default sysfs_soc:dir { search };
+allow hal_nfc_default sysfs_soc:file { getattr open read };
+
+# Reference MTK-domain denials (re-enable once full vendor sepolicy types are imported):
+# allow ccci_mdinit sysfs_memory:dir { search };
+# allow fuelgauged_nvram sysfs_dt_firmware_android:dir { search };
+# allow fuelgauged_nvram sysfs_dt_firmware_android:file { getattr open read };
+# allow hal_fingerprint_default device:chr_file { open write }; # /dev/miev
+# allow mtk_hal_power thermal_data_file:dir { read search watch };
+# allow nvram_daemon sysfs_dt_firmware_android:file { getattr open read };
