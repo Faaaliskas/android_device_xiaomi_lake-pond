@@ -135,3 +135,12 @@ BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 # Vendor HAL compatibility matrix (MediaTek / Xiaomi / Microtrust)
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/configs/vintf/device_framework_matrix.xml
+
+# Exact stock MT6768 vendor_boot / boot offsets & cmdline (from stock vendor_boot.img)
+BOARD_KERNEL_PAGESIZE := 4096
+BOARD_KERNEL_BASE := 0x40078000
+BOARD_KERNEL_OFFSET := 0x00008000
+BOARD_RAMDISK_OFFSET := 0x07c08000
+BOARD_KERNEL_TAGS_OFFSET := 0x0bc08000
+BOARD_DTB_OFFSET := 0x0bc08000
+BOARD_KERNEL_CMDLINE += bootopt=64S3,32N2,64N2 video=HDMI-A-1:1280x800@60
