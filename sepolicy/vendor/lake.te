@@ -6,7 +6,6 @@ type miev_device, dev_type;
 allow hal_fingerprint_default miev_device:chr_file { getattr open read write };
 allow hal_fingerprint_default sysfs_batteryinfo:dir { search };
 allow hal_graphics_composer_default sysfs_leds:file { open read write };
-allow system_suspend sysfs_batteryinfo:file { open read };
 
 # Widevine HAL from stock vendor APEX (com.google.android.widevine.nonupdatable)
 type hal_drm_widevine, domain;
