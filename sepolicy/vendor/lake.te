@@ -7,3 +7,40 @@ allow hal_fingerprint_default miev_device:chr_file { getattr open read write };
 allow hal_fingerprint_default sysfs_batteryinfo:dir { search };
 allow hal_graphics_composer_default sysfs_leds:file { open read write };
 allow system_suspend sysfs_batteryinfo:file { open read };
+
+# Widevine HAL from stock vendor APEX (com.google.android.widevine.nonupdatable)
+type hal_drm_widevine, domain;
+type hal_drm_widevine_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_drm_widevine)
+
+hal_server_domain(hal_drm_widevine, hal_drm)
+
+vndbinder_use(hal_drm_widevine);
+
+allow hal_drm_widevine mediacodec:fd use;
+allow hal_drm_widevine hal_allocator_server:fd use;
+
+# NFC (NXP) and Secure Element (MediaTek) on stock vendor HALs
+type nfc_vendor_data_file, file_type, data_file_type;
+type vendor_hal_nxpnfc_service, service_manager_type;
+vendor_public_prop(vendor_nfc_mi_prop)
+
+set_prop(vendor_init, vendor_nfc_mi_prop)
+
+allow hal_nfc_default nfc_vendor_data_file:dir create_dir_perms;
+allow hal_nfc_default nfc_vendor_data_file:file create_file_perms;
+allow nfc nfc_vendor_data_file:dir create_dir_perms;
+allow nfc nfc_vendor_data_file:file create_file_perms;
+
+allow hal_nfc_default vendor_hal_nxpnfc_service:service_manager { add find };
+allow nfc vendor_hal_nxpnfc_service:service_manager find;
+
+get_prop(hal_nfc_default, vendor_nfc_mi_prop)
+get_prop(nfc, vendor_nfc_mi_prop)
+
+allow hal_secure_element_default nfc_vendor_data_file:dir create_dir_perms;
+allow hal_secure_element_default nfc_vendor_data_file:file create_file_perms;
+
+binder_call(hal_nfc_default, hal_secure_element_default)
+binder_call(hal_secure_element_default, hal_nfc_default)

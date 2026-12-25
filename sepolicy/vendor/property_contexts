@@ -1,0 +1,4 @@
+# NFC properties
+vendor.nfc.                                            u:object_r:vendor_nfc_mi_prop:s0
+ro.vendor.nfc.                                         u:object_r:vendor_nfc_mi_prop:s0
+ro.vendor.se.                                          u:object_r:vendor_nfc_mi_prop:s0

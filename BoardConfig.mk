@@ -52,6 +52,8 @@ BOARD_INIT_BOOT_HEADER_VERSION := 4
 BOARD_VENDOR_BOOT_HEADER_VERSION := 4
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtb
 
 TARGET_KERNEL_ARCH := arm64
 TARGET_KERNEL_HEADER_ARCH := arm64
@@ -111,8 +113,7 @@ BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := SHA256_RSA4096
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 1
 
-# SELinux (temporary permissive for initial bringup; revert to enforcing once sepolicy is complete)
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
+# SELinux
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 # Recovery
@@ -130,6 +131,12 @@ DEVICE_MATRIX_FILE += $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
 
 # Offline charging
 BOARD_CHARGER_ENABLE_SUSPEND := true
+
+# Allow stock vendor PRODUCT_COPY_FILES to override Soong-installed targets
+BUILD_BROKEN_DUP_RULES := true
+
+# Allow stock ODM VINTF manifests to be installed via PRODUCT_COPY_FILES
+BUILD_BROKEN_VINTF_PRODUCT_COPY_FILES := true
 
 # Allow ELF prebuilts in vendor PRODUCT_COPY_FILES (lake-vendor.mk)
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true

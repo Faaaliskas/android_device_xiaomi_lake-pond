@@ -2,6 +2,10 @@
 ro.board.platform=mt6768
 ro.hardware.hwcomposer=mtk_common
 ro.hardware.nfc_nci=pn8xt
+ro.vendor.nfc.repair=1
+ro.vendor.nfc.dispatch_optim=2
+ro.vendor.nfc.wallet_fusion=1
+ro.vendor.se.type=HCE,UICC
 ro.hardware.fp.sideCap=true
 ro.hardware.fp.mievent=true
 ro.hardware.vulkan=mali

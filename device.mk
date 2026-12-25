@@ -19,9 +19,17 @@ AB_OTA_POSTINSTALL_CONFIG += \
     FILESYSTEM_TYPE_system=erofs \
     POSTINSTALL_OPTIONAL_system=true
 
-# Boot control
+# Boot control & OTA sideload
 PRODUCT_PACKAGES += \
-    android.hardware.boot-service.default_recovery
+    android.hardware.boot-service.default_recovery \
+    update_engine_sideload
+
+# Recovery touch modules, firmware & init rc
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/recovery/root/init.recovery.mt6768.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6768.rc \
+    $(LOCAL_PATH)/recovery/root/system/etc/recovery.fstab:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/recovery.fstab \
+    $(foreach f,$(wildcard $(LOCAL_PATH)/recovery/root/vendor/lib/modules/*.ko),$(f):$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules/$(notdir $(f))) \
+    $(foreach f,$(wildcard $(LOCAL_PATH)/recovery/root/vendor/firmware/*.bin),$(f):$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/$(notdir $(f)))
 
 # Properties
 TARGET_VENDOR_PROP += device/xiaomi/lake/vendor.prop
@@ -52,6 +60,18 @@ PRODUCT_COPY_FILES += \
 # Permissions
 PRODUCT_COPY_FILES += \
     $(foreach f,$(wildcard $(LOCAL_PATH)/configs/permissions/*.xml),$(f):$(TARGET_COPY_OUT_VENDOR)/etc/permissions/$(notdir $(f)))
+
+# Stock VINTF fragments for vendor HALs. Copied explicitly to override the newer
+# AOSP vintf_fragment files installed by the corresponding AOSP HAL modules.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/vintf/standalone/android.hardware.drm-service.clearkey.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml \
+    $(LOCAL_PATH)/configs/vintf/standalone/android.hardware.sensors-multihal.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.sensors-multihal.xml \
+    $(LOCAL_PATH)/configs/vintf/standalone/android.hardware.wifi-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.wifi-service.xml \
+    $(LOCAL_PATH)/configs/vintf/standalone/android.hardware.wifi.supplicant.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.wifi.supplicant.xml
+
+# Keep stock legacy HIDL fingerprint@2.1 and keymaster@4.1 allowed at FCM 202404.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/vintf/compatibility_matrix_legacy.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/vintf/compatibility_matrix.legacy.xml
 
 
 # Soong namespaces

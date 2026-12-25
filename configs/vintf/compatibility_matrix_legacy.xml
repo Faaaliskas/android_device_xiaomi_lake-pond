@@ -1,0 +1,19 @@
+<!-- Keep stock legacy HIDL fingerprint@2.1 and keymaster@4.1 allowed at FCM 202404. -->
+<compatibility-matrix version="9.0" type="framework" level="202404">
+    <hal format="hidl" optional="true">
+        <name>android.hardware.biometrics.fingerprint</name>
+        <version>2.1</version>
+        <interface>
+            <name>IBiometricsFingerprint</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl" optional="true">
+        <name>android.hardware.keymaster</name>
+        <version>4.1</version>
+        <interface>
+            <name>IKeymasterDevice</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</compatibility-matrix>

@@ -23,7 +23,11 @@
         device/mediatek/vendor/common/manifest.xml
         device/mediatek/vendor/common/manifest_target_level_s.xml
 -->
-<manifest version="8.0" type="device" target-level="6">
+<!-- Target-level 202404 matches the Android 15 vendor API level and infers
+     kernel FCM level 202404 for the GKI 6.6 kernel. Legacy HIDL
+     fingerprint@2.1 and keymaster@4.1 are declared optional in
+     compatibility_matrix_legacy.xml for backward compatibility. -->
+<manifest version="9.0" type="device" target-level="202404">
     <hal format="aidl">
         <name>android.hardware.camera.provider</name>
         <version>3</version>
@@ -231,5 +235,4 @@
         <name>vendor.mediatek.hardware.videotelephony</name>
         <fqname>IVideoTelephony/default</fqname>
     </hal>
-    <kernel target-level="6"/>
 </manifest>
