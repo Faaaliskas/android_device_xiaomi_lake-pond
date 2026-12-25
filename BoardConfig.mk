@@ -60,8 +60,12 @@ TARGET_KERNEL_HEADER_ARCH := arm64
 TARGET_KERNEL_SOURCE := kernel/xiaomi/lake
 TARGET_KERNEL_CONFIG := lake_defconfig
 BOARD_KERNEL_IMAGE_NAME := Image.gz
+ifneq ($(wildcard $(DEVICE_PATH)/prebuilt/Image.gz),)
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image.gz
+endif
+ifneq ($(wildcard $(DEVICE_PATH)/prebuilt/dtbo.img),)
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
+endif
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 
