@@ -4,9 +4,6 @@ on init
     setprop sys.usb.controller "musb-hdrc"
     setprop sys.usb.ffs.aio_compat 1
 
-on fs
-    install_keyring
-
 on boot
     # Load touchscreen drivers for all lake/pond display panels
     insmod /vendor/lib/modules/lct_tp.ko
