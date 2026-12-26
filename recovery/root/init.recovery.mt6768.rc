@@ -12,4 +12,5 @@ on boot
     insmod /vendor/lib/modules/ft8057m_spi.ko
     insmod /vendor/lib/modules/ft8057p_spi.ko
     insmod /vendor/lib/modules/icnl9916_spi.ko
+    start vendor.boot-default
     setprop sys.usb.config adb
