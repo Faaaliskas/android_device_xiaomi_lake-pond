@@ -7,6 +7,8 @@ allow hal_fingerprint_default miev_device:chr_file { getattr open read write };
 allow hal_fingerprint_default sysfs_batteryinfo:dir { search };
 allow hal_graphics_composer_default sysfs_leds:file { open read write };
 allow hal_bootctl_default block_device:blk_file { getattr };
+allow hal_nfc_default sysfs_soc:dir { search };
+allow hal_nfc_default sysfs_soc:file { getattr open read };
 
 # Xiaomi DT2W helper (/dev/xiaomi-touch ioctl)
 type xiaomi_touch_device, dev_type;
