@@ -3,14 +3,14 @@ on init
     setprop sys.usb.configfs 1
     setprop sys.usb.controller "musb-hdrc"
     setprop sys.usb.ffs.aio_compat 1
-
-on boot
-    # Load touchscreen drivers for all lake/pond display panels
+    # Load touchscreen drivers early so touch is responsive immediately
     insmod /vendor/lib/modules/lct_tp.ko
     insmod /vendor/lib/modules/xiaomi_touch.ko
     insmod /vendor/lib/modules/nt36528_spi.ko
     insmod /vendor/lib/modules/ft8057m_spi.ko
     insmod /vendor/lib/modules/ft8057p_spi.ko
     insmod /vendor/lib/modules/icnl9916_spi.ko
+
+on boot
     start vendor.boot-default
     setprop sys.usb.config adb

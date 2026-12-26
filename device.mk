@@ -22,7 +22,8 @@ AB_OTA_POSTINSTALL_CONFIG += \
 # Boot control & OTA sideload
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.default_recovery \
-    update_engine_sideload
+    update_engine_sideload \
+    snapuserd
 
 # Recovery touch modules, firmware & init rc
 PRODUCT_COPY_FILES += \
@@ -90,11 +91,12 @@ TARGET_SCREEN_WIDTH := 720
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xhdpi
 
-# Offline charging (charger mode)
+# Offline charging (charger mode) & DT2W helper
+# Note: vendor android.hardware.health-service.example is copied from stock (Android 15 libc++ compat)
 PRODUCT_PACKAGES += \
     charger_res_images \
-    android.hardware.health-service.example \
-    android.hardware.health-service.example_recovery
+    android.hardware.health-service.example_recovery \
+    xiaomi_dt2w
 
 # Legacy HIDL support (required by stock Keymaster 4.1 beanpod HAL)
 PRODUCT_PACKAGES += \

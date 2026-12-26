@@ -1,0 +1,14 @@
+cc_binary {
+    name: "xiaomi_dt2w",
+    vendor: true,
+    srcs: ["xiaomi_dt2w.cpp"],
+    init_rc: ["xiaomi_dt2w.rc"],
+    shared_libs: [
+        "libbase",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

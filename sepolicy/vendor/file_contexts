@@ -1,6 +1,8 @@
 # Vendor file_contexts for Redmi 14C 4G (lake / pond) - MT6768
 /vendor/bin/hw/android\.hardware\.boot-service\.mtk    u:object_r:hal_bootctl_default_exec:s0
+/vendor/bin/xiaomi_dt2w                                u:object_r:vendor_xiaomi_dt2w_exec:s0
 /dev/miev                                              u:object_r:miev_device:s0
+/dev/xiaomi-touch                                      u:object_r:xiaomi_touch_device:s0
 
 # NFC (NXP) and Secure Element (MediaTek)
 /(vendor|system/vendor)/bin/hw/android\.hardware\.nqnfc-service\.nxp u:object_r:hal_nfc_default_exec:s0

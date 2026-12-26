@@ -1,0 +1,9 @@
+service vendor.xiaomi_dt2w /vendor/bin/xiaomi_dt2w
+    class late_start
+    user root
+    group root system
+
+on boot
+    chown system system /dev/xiaomi-touch
+    chmod 0660 /dev/xiaomi-touch
+    start vendor.xiaomi_dt2w
