@@ -183,7 +183,6 @@ debug.sf.enable_hwc_vds=0
 
 # Additional stock vendor properties (OS3.0.307.0.WGTMIXM)
 ro.vendor.api_level=30
-ro.vendor.build.ab_ota_partitions=boot,product,system,vendor
 ro.vendor.build.version.trunk=15
 ro.vendor.rc=/vendor/etc/init/hw/
 ro.vendor.init.sensor.rc=init.sensor_1_0.rc
