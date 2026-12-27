@@ -14,7 +14,6 @@
 /dev/block/by-name/dtbo(_[ab])?                        u:object_r:dtbo_block_device:s0
 /dev/block/by-name/metadata                            u:object_r:metadata_block_device:s0
 /dev/block/by-name/userdata                            u:object_r:userdata_block_device:s0
-/dev/block/by-name/vbmeta(_system|_vendor)?(_[ab])?    u:object_r:vbmeta_block_device:s0
 /dev/block/mmcblk0p1                                   u:object_r:misc_block_device:s0
 /dev/block/mmcblk0p46                                  u:object_r:boot_block_device:s0
 /dev/block/mmcblk0p60                                  u:object_r:super_block_device:s0
