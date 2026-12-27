@@ -9,10 +9,10 @@ allow hal_graphics_composer_default sysfs_leds:file { open read write };
 allow hal_light_default sysfs_leds:file { open read write getattr };
 
 # Boot control & fastbootd in Enforcing recovery (misc, super, boot_b)
-allow hal_bootctl_default block_device:blk_file { read open write getattr };
+allow hal_bootctl_default block_device:blk_file { getattr };
 allow hal_bootctl_default misc_block_device:blk_file { read open write getattr };
 allow hal_bootctl_default rootfs:dir { read open getattr };
-allow fastbootd block_device:blk_file { read open write getattr };
+allow fastbootd block_device:blk_file { getattr };
 allow fastbootd super_block_device:blk_file { read open write getattr };
 allow fastbootd boot_block_device:blk_file { read open write getattr };
 
