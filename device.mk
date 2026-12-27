@@ -22,6 +22,7 @@ AB_OTA_POSTINSTALL_CONFIG += \
 # Boot control & OTA sideload
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.default_recovery \
+    android.hardware.fastboot-service.example_recovery \
     update_engine_sideload \
     snapuserd
 
@@ -96,7 +97,8 @@ PRODUCT_AAPT_PREF_CONFIG := xhdpi
 PRODUCT_PACKAGES += \
     charger_res_images \
     android.hardware.health-service.example_recovery \
-    xiaomi_dt2w
+    xiaomi_dt2w \
+    android.hardware.lights-service.lake
 
 # Legacy HIDL support (required by stock Keymaster 4.1 beanpod HAL)
 PRODUCT_PACKAGES += \
