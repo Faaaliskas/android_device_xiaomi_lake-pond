@@ -30,7 +30,7 @@ bool SetDoubleTapMode(bool enable) {
         return false;
     }
 
-    int buf[3] = {kTouchDoubletapMode, kTouchModeSetCurValue, enable ? 1 : 0};
+    int buf[3] = {kTouchModeSetCurValue, kTouchDoubletapMode, enable ? 1 : 0};
     int ret = ioctl(fd, kTouchIocSetMode, buf);
     if (ret < 0) {
         ALOGE("ioctl SET_CUR_VALUE(doubletap=%d) failed: %s", enable ? 1 : 0, strerror(errno));
