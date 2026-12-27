@@ -378,3 +378,6 @@ persist.vendor.tracking.dfs=true
 persist.vendor.mdrsra_v3_support=1
 persist.vendor.sensor.mischeck=true
 ro.vendor.audio.capture.retry=true
+
+# Enable DT2W by default (xiaomi_dt2w)
+persist.vendor.lake.dt2w=1
