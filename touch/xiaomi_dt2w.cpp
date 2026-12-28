@@ -21,7 +21,7 @@ constexpr const char* kDt2wProp = "persist.vendor.lake.dt2w";
 // Xiaomi touch driver ioctl ABI (SET_CUR_VALUE = 0, Touch_Doubletap_Mode = 14)
 constexpr int kTouchModeSetCurValue = 0;
 constexpr int kTouchDoubletapMode = 14;
-constexpr unsigned long kTouchIocSetMode = _IOW('t', 0, int[3]);
+constexpr unsigned long kTouchIocSetMode = _IO('t', 0);
 
 bool SetDoubleTapMode(bool enable) {
     int fd = open(kTouchDevice, O_RDWR);
