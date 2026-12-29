@@ -380,3 +380,6 @@ ro.vendor.audio.capture.retry=true
 
 # Enable DT2W by default (xiaomi_dt2w)
 persist.vendor.lake.dt2w=1
+
+ro.board.first_api_level=30
+ro.crypto.volume.filenames_mode=aes-256-cts

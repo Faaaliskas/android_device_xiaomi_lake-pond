@@ -146,3 +146,16 @@ init_daemon_domain(hal_tidaservice_default)
 type hal_vsimapp_default, domain;
 type hal_vsimapp_default_exec, exec_type, vendor_file_type, file_type;
 init_daemon_domain(hal_vsimapp_default)
+
+# Verified live boot denials (Android 17)
+allow hal_health_default sysfs:file { getattr open read };
+allow vendor_init miev_device:chr_file { getattr };
+allow vendor_init vendor_userdir_file:dir { add_name write };
+allow panelcolor_bin proc:file { open read };
+allow panelcolor_bin property_socket:sock_file { write };
+allow panelcolor_bin init:unix_stream_socket { connectto };
+allow panelcolor_bin vendor_default_prop:property_service { set };
+binder_call(hal_misyscore_default, servicemanager)
+binder_call(servicemanager, hal_misyscore_default)
+binder_call(hal_misys_vendor_default, servicemanager)
+binder_call(vendor_hal_citsensorservice_xiaomi_default, hwservicemanager)

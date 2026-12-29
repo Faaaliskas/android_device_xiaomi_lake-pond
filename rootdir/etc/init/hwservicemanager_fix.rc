@@ -1,7 +1,16 @@
-# Ensure hwservicemanager.disabled is explicitly set for Android 17 vold/keystore2
+# Ensure /dev/hwbinder & /dev/vndbinder symlinks + hwservicemanager enabled for Android 17
 on early-init
+    symlink /dev/binderfs/hwbinder /dev/hwbinder
+    symlink /dev/binderfs/vndbinder /dev/vndbinder
+    chmod 0666 /dev/binderfs/hwbinder
+    chmod 0666 /dev/binderfs/vndbinder
+    chmod 0666 /dev/binderfs/binder
     setprop hwservicemanager.disabled false
 
 on init
+    symlink /dev/binderfs/hwbinder /dev/hwbinder
+    symlink /dev/binderfs/vndbinder /dev/vndbinder
+    chmod 0666 /dev/binderfs/hwbinder
+    chmod 0666 /dev/binderfs/vndbinder
     setprop hwservicemanager.disabled false
     start hwservicemanager

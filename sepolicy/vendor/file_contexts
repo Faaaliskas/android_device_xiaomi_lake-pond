@@ -44,3 +44,7 @@
 /vendor/bin/panelcolor_bin                                            u:object_r:panelcolor_bin_exec:s0
 /vendor/bin/tidad@1\.2                                                u:object_r:hal_tidaservice_default_exec:s0
 /vendor/bin/vsimd                                                     u:object_r:hal_vsimapp_default_exec:s0
+
+# ODM VINTF & SELinux configs under /vendor/odm/etc
+/vendor/odm/etc/vintf(/.*)?                                           u:object_r:vendor_configs_file:s0
+/vendor/odm/etc/selinux(/.*)?                                         u:object_r:vendor_configs_file:s0

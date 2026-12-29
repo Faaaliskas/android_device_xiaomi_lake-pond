@@ -7,7 +7,7 @@
 LOCAL_PATH := device/xiaomi/lake
 
 # Shipping API level (matches stock OS3.0.307.0.WGTMIXM vendor SDK 35)
-PRODUCT_SHIPPING_API_LEVEL := 35
+PRODUCT_SHIPPING_API_LEVEL := 34
 
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -106,3 +106,8 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init/hwservicemanager_fix.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/hwservicemanager_fix.rc
+
+# Vendor Health AIDL HAL manifest & init rc (binary comes from stock vendor blobs)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/rootdir/etc/init/android.hardware.health-service.example.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.health-service.example.rc \
+    $(LOCAL_PATH)/configs/vintf/manifest/android.hardware.health-service.example.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.health-service.example.xml
