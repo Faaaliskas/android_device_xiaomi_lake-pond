@@ -159,3 +159,20 @@ binder_call(hal_misyscore_default, servicemanager)
 binder_call(servicemanager, hal_misyscore_default)
 binder_call(hal_misys_vendor_default, servicemanager)
 binder_call(vendor_hal_citsensorservice_xiaomi_default, hwservicemanager)
+
+# Additional live boot denials (from booted Android 17 system)
+allow hal_mrm_default init:unix_stream_socket { connectto };
+allow hal_mrm_default teei_client_device:chr_file { ioctl map open read write };
+allow hal_misys_vendor_default sysfs_batteryinfo:file { getattr open read };
+allow hal_misys_vendor_default sysfs_therm:file { getattr open read };
+allow hal_misys_vendor_default self:netlink_kobject_uevent_socket { read };
+allow charge_logger sysfs_batteryinfo:file { getattr open read };
+allow charge_logger sysfs_wake_lock:file { open read write };
+allow mi_thermald sysfs:dir { open read };
+allow mi_thermald sysfs_therm:dir { open read };
+allow mi_thermald sysfs_therm:file { getattr open read write };
+allow mi_thermald sysfs_batteryinfo:file { getattr open read };
+allow mi_thermald sysfs_leds:file { open read write };
+allow hal_mimd_default proc_meminfo:file { getattr open read };
+allow hal_audio_default sysfs_batteryinfo:file { getattr open read };
+allow mi_ric proc_uptime:file { open read };

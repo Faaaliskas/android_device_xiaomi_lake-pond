@@ -391,3 +391,10 @@ dalvik.vm.heapminfree=512k
 dalvik.vm.heapmaxfree=8m
 debug.renderengine.backend=skiagl
 debug.hwui.initialize_gl_always=1
+
+persist.radio.multisim.config=dsds
+ro.telephony.sim.count=2
+telephony.active_modems.max_count=2
+ro.telephony.default_network=10,10,10,10
+ro.telephony.iwlan_operation_mode=AP-assisted
+telephony.lteOnCdmaDevice=1
