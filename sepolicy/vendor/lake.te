@@ -191,3 +191,5 @@ allow hal_misys_vendor_default sysfs_batteryinfo:dir { search };
 allow charge_logger sysfs_batteryinfo:dir { search };
 allow charge_logger self:netlink_kobject_uevent_socket { read };
 allow hal_mrm_default property_socket:sock_file { write };
+
+allow vendor_xiaomi_dt2w sysfs_leds:file { getattr open read };
