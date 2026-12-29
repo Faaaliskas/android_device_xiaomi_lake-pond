@@ -193,3 +193,6 @@ allow charge_logger self:netlink_kobject_uevent_socket { read };
 allow hal_mrm_default property_socket:sock_file { write };
 
 allow vendor_xiaomi_dt2w sysfs_leds:file { getattr open read };
+
+# Allow SystemUI (platform_app) to control OCP8132 torch brightness slider
+allow platform_app sysfs:file { getattr open read write };
