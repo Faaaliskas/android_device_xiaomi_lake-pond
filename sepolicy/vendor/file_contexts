@@ -10,3 +10,37 @@
 /(vendor|system/vendor)/bin/hw/android\.hardware\.nqnfc-service\.nxp u:object_r:hal_nfc_default_exec:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.secure_element@1\.2-service-mediatek u:object_r:hal_secure_element_default_exec:s0
 /data/vendor/secure_element(/.*)?                      u:object_r:nfc_vendor_data_file:s0
+
+# Missing MTK A15 / Xiaomi HAL & daemon labels (not in LineageOS sepolicy_vndr)
+/vendor/bin/hw/android\.hardware\.bluetooth-service-mediatek          u:object_r:mtk_hal_bluetooth_exec:s0
+/vendor/bin/hw/android\.hardware\.dumpstate-service\.xiaomi           u:object_r:hal_dumpstate_default_exec:s0
+/vendor/bin/hw/android\.hardware\.usb-aidl-service\.mediatekv1\.0     u:object_r:mtk_hal_usb_exec:s0
+/vendor/bin/hw/android\.hardware\.usb\.gadget-aidl-service\.mediatekv1\.0 u:object_r:mtk_hal_usb_exec:s0
+/vendor/bin/hw/vendor\.mediatek\.hardware\.aee@V1-service             u:object_r:aee_hal_exec:s0
+/vendor/bin/hw/vendor\.mediatek\.hardware\.mbrain-service\.mediatek   u:object_r:mtk_hal_mbrain_exec:s0
+/vendor/bin/hw/vendor\.silead\.hardware\.fingerprintext@1\.0-service  u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/vendor\.xiaomi\.hardware\.displayfeature@1\.0-service  u:object_r:vendor_hal_displayfeature_xiaomi_default_exec:s0
+/vendor/bin/hw/vendor\.xiaomi\.hardware\.micharge-service             u:object_r:hal_micharge_default_exec:s0
+/vendor/bin/hw/vendor\.xiaomi\.hardware\.mimd@2\.0-service            u:object_r:hal_mimd_default_exec:s0
+/vendor/bin/hw/vendor\.xiaomi\.hardware\.misys\.core-service          u:object_r:hal_misyscore_default_exec:s0
+/vendor/bin/hw/vendor\.xiaomi\.sensor\.citsensorservice@2\.0-service  u:object_r:vendor_hal_citsensorservice_xiaomi_default_exec:s0
+
+/vendor/bin/MI_IC                                                     u:object_r:mi_ic_exec:s0
+/vendor/bin/MI_RIC                                                    u:object_r:mi_ric_exec:s0
+/vendor/bin/bp_id_attestation                                         u:object_r:bp_id_attestation_exec:s0
+/vendor/bin/charge_logger                                             u:object_r:charge_logger_exec:s0
+/vendor/bin/displayfeature                                            u:object_r:vendor_displayfeature_exec:s0
+/vendor/bin/fidoca                                                    u:object_r:hal_mfidoca_default_exec:s0
+/vendor/bin/hypsys_vendor                                             u:object_r:hal_misys_vendor_default_exec:s0
+/vendor/bin/init\.pstore_blk\.sh                                      u:object_r:init_pstore_blk_sh_exec:s0
+/vendor/bin/initprop_bin                                              u:object_r:initprop_bin_exec:s0
+/vendor/bin/jxnosfastswitch                                           u:object_r:mtk_hal_jxnosfastswitch_exec:s0
+/vendor/bin/lc_wifi_sar_client                                        u:object_r:lc_wifi_sar_exec:s0
+/vendor/bin/lc_wifi_sar_server                                        u:object_r:lc_wifi_sar_exec:s0
+/vendor/bin/mi_thermald                                               u:object_r:mi_thermald_exec:s0
+/vendor/bin/mlipayd@1\.1                                              u:object_r:hal_mlipay_default_exec:s0
+/vendor/bin/mrmd_isee                                                 u:object_r:hal_mrm_default_exec:s0
+/vendor/bin/mtd@1\.3                                                  u:object_r:hal_mtdservice_default_exec:s0
+/vendor/bin/panelcolor_bin                                            u:object_r:panelcolor_bin_exec:s0
+/vendor/bin/tidad@1\.2                                                u:object_r:hal_tidaservice_default_exec:s0
+/vendor/bin/vsimd                                                     u:object_r:hal_vsimapp_default_exec:s0

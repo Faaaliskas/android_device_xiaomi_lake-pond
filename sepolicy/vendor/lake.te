@@ -49,3 +49,100 @@ allow hal_secure_element_default nfc_vendor_data_file:file create_file_perms;
 
 binder_call(hal_nfc_default, hal_secure_element_default)
 binder_call(hal_secure_element_default, hal_nfc_default)
+
+# Missing MTK A15 / Xiaomi HAL & daemon domains (not in LineageOS sepolicy_vndr)
+type mtk_hal_mbrain, domain;
+type mtk_hal_mbrain_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(mtk_hal_mbrain)
+
+type vendor_hal_displayfeature_xiaomi_default, domain;
+type vendor_hal_displayfeature_xiaomi_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_hal_displayfeature_xiaomi_default)
+
+type hal_micharge_default, domain;
+type hal_micharge_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_micharge_default)
+
+type hal_mimd_default, domain;
+type hal_mimd_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_mimd_default)
+
+type hal_misyscore_default, domain;
+type hal_misyscore_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_misyscore_default)
+
+type vendor_hal_citsensorservice_xiaomi_default, domain;
+type vendor_hal_citsensorservice_xiaomi_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_hal_citsensorservice_xiaomi_default)
+
+type mi_ic, domain;
+type mi_ic_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(mi_ic)
+
+type mi_ric, domain;
+type mi_ric_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(mi_ric)
+
+type bp_id_attestation, domain;
+type bp_id_attestation_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(bp_id_attestation)
+
+type charge_logger, domain;
+type charge_logger_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(charge_logger)
+
+type vendor_displayfeature, domain;
+type vendor_displayfeature_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_displayfeature)
+
+type hal_mfidoca_default, domain;
+type hal_mfidoca_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_mfidoca_default)
+
+type hal_misys_vendor_default, domain;
+type hal_misys_vendor_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_misys_vendor_default)
+
+type init_pstore_blk_sh, domain;
+type init_pstore_blk_sh_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(init_pstore_blk_sh)
+
+type initprop_bin, domain;
+type initprop_bin_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(initprop_bin)
+
+type mtk_hal_jxnosfastswitch, domain;
+type mtk_hal_jxnosfastswitch_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(mtk_hal_jxnosfastswitch)
+
+type lc_wifi_sar, domain;
+type lc_wifi_sar_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(lc_wifi_sar)
+
+type mi_thermald, domain;
+type mi_thermald_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(mi_thermald)
+
+type hal_mlipay_default, domain;
+type hal_mlipay_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_mlipay_default)
+
+type hal_mrm_default, domain;
+type hal_mrm_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_mrm_default)
+
+type hal_mtdservice_default, domain;
+type hal_mtdservice_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_mtdservice_default)
+
+type panelcolor_bin, domain;
+type panelcolor_bin_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(panelcolor_bin)
+
+type hal_tidaservice_default, domain;
+type hal_tidaservice_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_tidaservice_default)
+
+type hal_vsimapp_default, domain;
+type hal_vsimapp_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_vsimapp_default)
