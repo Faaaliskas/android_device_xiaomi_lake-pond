@@ -176,3 +176,6 @@ allow mi_thermald sysfs_leds:file { open read write };
 allow hal_mimd_default proc_meminfo:file { getattr open read };
 allow hal_audio_default sysfs_batteryinfo:file { getattr open read };
 allow mi_ric proc_uptime:file { open read };
+
+allow vendor_xiaomi_dt2w proc:file { getattr open read write };
+allow vendor_xiaomi_dt2w self:capability { dac_override dac_read_search };
