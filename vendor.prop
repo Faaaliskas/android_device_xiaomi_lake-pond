@@ -383,3 +383,11 @@ persist.vendor.lake.dt2w=1
 
 ro.board.first_api_level=30
 ro.crypto.volume.filenames_mode=aes-256-cts
+
+dalvik.vm.heapgrowthlimit=256m
+dalvik.vm.heapsize=512m
+dalvik.vm.heaptargetutilization=0.75
+dalvik.vm.heapminfree=512k
+dalvik.vm.heapmaxfree=8m
+debug.renderengine.backend=skiagl
+debug.hwui.initialize_gl_always=1
