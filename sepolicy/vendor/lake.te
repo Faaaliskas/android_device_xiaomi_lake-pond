@@ -179,3 +179,15 @@ allow mi_ric proc_uptime:file { open read };
 
 allow vendor_xiaomi_dt2w proc:file { getattr open read write };
 allow vendor_xiaomi_dt2w self:capability { dac_override dac_read_search };
+
+# Remaining live denials from booted vendor_b54_v3 (fingerprint, power, charger)
+allow hal_fingerprint_default device:chr_file { ioctl open read write };
+allow hal_fingerprint_default sysfs_batteryinfo:file { getattr open read };
+binder_call(hal_fingerprint_default, mtk_hal_power)
+allow mtk_hal_power hal_fingerprint_default:dir { getattr search };
+allow mtk_hal_power hal_fingerprint_default:file { open read };
+allow mtk_hal_power sysfs_therm:file { write };
+allow hal_misys_vendor_default sysfs_batteryinfo:dir { search };
+allow charge_logger sysfs_batteryinfo:dir { search };
+allow charge_logger self:netlink_kobject_uevent_socket { read };
+allow hal_mrm_default property_socket:sock_file { write };
