@@ -28,6 +28,7 @@
      fingerprint@2.1 and keymaster@4.1 are declared optional in
      compatibility_matrix_legacy.xml for backward compatibility. -->
 <manifest version="8.0" type="device" target-level="7">
+    <kernel target-level="202404"/>
     <hal format="aidl">
         <name>android.hardware.camera.provider</name>
         <version>3</version>
