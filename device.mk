@@ -113,3 +113,7 @@ PRODUCT_COPY_FILES += \
 
 # GKI 6.6 kernel on legacy target-level 7 MT6768 vendor
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
+# Use AOSP LatinIME keyboard (avoids crashing Gboard preload)
+PRODUCT_PACKAGES += \
+    LatinIME

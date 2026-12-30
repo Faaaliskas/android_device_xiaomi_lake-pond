@@ -164,3 +164,9 @@ BOARD_RAMDISK_USE_LZ4 := true
 
 # Match stock MT6768 vendor API level & security patch
 VENDOR_SECURITY_PATCH := 2026-06-05
+
+# Keep all 198 stock vendor_dlkm modules in modules.load
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat vendor/xiaomi/lake/proprietary/vendor_dlkm/lib/modules/modules.load))
+
+# Compile open-source dtbo.img from kernel/xiaomi/lake/dts/lake_dtbo.dts (page=2048)
+BOARD_CUSTOM_DTBOIMG_MK := $(DEVICE_PATH)/dtbo_lake.mk

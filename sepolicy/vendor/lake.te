@@ -194,3 +194,15 @@ allow vendor_xiaomi_dt2w sysfs_leds:file { getattr open read };
 # Allow SystemUI (platform_app) to control OCP8132 torch brightness slider
 type sysfs_torch_lake, fs_type, sysfs_type;
 allow platform_app sysfs_torch_lake:file { getattr open read write };
+
+# Live denials from booted Infinity X 4.3
+allow charge_logger vendor_data_file:dir { add_name write };
+allow charge_logger vendor_data_file:file { append create getattr open read write };
+allow hal_misys_vendor_default vendor_data_file:file { append getattr open read setattr write };
+allow hal_misys_vendor_default sysfs_therm:dir { search };
+allow mi_thermald sysfs_leds:dir { search };
+allow mi_thermald sysfs_leds:file { getattr };
+allow mi_thermald sysfs_therm:dir { search };
+allow mi_thermald sysfs_batteryinfo:dir { search };
+allow vendor_xiaomi_dt2w sysfs_leds:dir { search };
+allow hal_audio_default sysfs_batteryinfo:dir { search };
