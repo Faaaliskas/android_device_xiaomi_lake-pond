@@ -109,5 +109,4 @@ PRODUCT_COPY_FILES += \
 
 # Vendor Health AIDL HAL manifest & init rc (binary comes from stock vendor blobs)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/rootdir/etc/init/android.hardware.health-service.example.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.health-service.example.rc \
-    $(LOCAL_PATH)/configs/vintf/manifest/android.hardware.health-service.example.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.health-service.example.xml
+    $(LOCAL_PATH)/rootdir/etc/init/android.hardware.health-service.example.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.health-service.example.rc
