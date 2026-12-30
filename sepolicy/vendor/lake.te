@@ -150,11 +150,9 @@ init_daemon_domain(hal_vsimapp_default)
 # Verified live boot denials (Android 17)
 allow hal_health_default sysfs:file { getattr open read };
 allow vendor_init miev_device:chr_file { getattr };
-allow vendor_init vendor_userdir_file:dir { add_name write };
 allow panelcolor_bin proc:file { open read };
 allow panelcolor_bin property_socket:sock_file { write };
 allow panelcolor_bin init:unix_stream_socket { connectto };
-allow panelcolor_bin vendor_default_prop:property_service { set };
 binder_call(hal_misyscore_default, servicemanager)
 binder_call(servicemanager, hal_misyscore_default)
 binder_call(hal_misys_vendor_default, servicemanager)
@@ -178,10 +176,9 @@ allow hal_audio_default sysfs_batteryinfo:file { getattr open read };
 allow mi_ric proc_uptime:file { open read };
 
 allow vendor_xiaomi_dt2w proc:file { getattr open read write };
-allow vendor_xiaomi_dt2w self:capability { dac_override dac_read_search };
 
 # Remaining live denials from booted vendor_b54_v3 (fingerprint, power, charger)
-allow hal_fingerprint_default device:chr_file { ioctl open read write };
+allow hal_fingerprint_default fingerprint_device:chr_file { ioctl open read write };
 allow hal_fingerprint_default sysfs_batteryinfo:file { getattr open read };
 binder_call(hal_fingerprint_default, mtk_hal_power)
 allow mtk_hal_power hal_fingerprint_default:dir { getattr search };
@@ -195,4 +192,5 @@ allow hal_mrm_default property_socket:sock_file { write };
 allow vendor_xiaomi_dt2w sysfs_leds:file { getattr open read };
 
 # Allow SystemUI (platform_app) to control OCP8132 torch brightness slider
-allow platform_app sysfs:file { getattr open read write };
+type sysfs_torch_lake, fs_type, sysfs_type;
+allow platform_app sysfs_torch_lake:file { getattr open read write };

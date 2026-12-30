@@ -48,3 +48,4 @@
 # ODM VINTF & SELinux configs under /vendor/odm/etc
 /vendor/odm/etc/vintf(/.*)?                                           u:object_r:vendor_configs_file:s0
 /vendor/odm/etc/selinux(/.*)?                                         u:object_r:vendor_configs_file:s0
+/dev/silead_fp  u:object_r:fingerprint_device:s0
