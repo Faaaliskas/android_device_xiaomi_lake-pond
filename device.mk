@@ -110,3 +110,6 @@ PRODUCT_COPY_FILES += \
 # Vendor Health AIDL HAL manifest & init rc (binary comes from stock vendor blobs)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init/android.hardware.health-service.example.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.health-service.example.rc
+
+# GKI 6.6 kernel on legacy target-level 7 MT6768 vendor
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
