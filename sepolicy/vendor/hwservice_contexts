@@ -1,1 +1,8 @@
 vendor.nxp.hardware.nfc::INqNfc                        u:object_r:hal_nfc_hwservice:s0
+
+# Optional fingerprint extension hwservices
+vendor.xiaomi.hardware.fx.tunnel::IMiFxTunnel                                    u:object_r:vendor_fp_hwservice:s0
+vendor.goodix.hardware.biometrics.fingerprint::IGoodixFingerprintDaemon          u:object_r:vendor_fp_hwservice:s0
+com.fingerprints.extension::IFingerprintEngineering                              u:object_r:vendor_fp_hwservice:s0
+com.fingerprints.extension::IFingerprintNavigation                               u:object_r:vendor_fp_hwservice:s0
+com.fingerprints.extension::IFingerprintSensorTest                               u:object_r:vendor_fp_hwservice:s0

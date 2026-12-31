@@ -49,3 +49,6 @@
 /vendor/odm/etc/vintf(/.*)?                                           u:object_r:vendor_configs_file:s0
 /vendor/odm/etc/selinux(/.*)?                                         u:object_r:vendor_configs_file:s0
 /dev/silead_fp  u:object_r:fingerprint_device:s0
+
+# Silead fingerprint persistent data
+/data/vendor/silead(/.*)?                                             u:object_r:vendor_silead_data_file:s0

@@ -192,7 +192,7 @@ allow hal_mrm_default property_socket:sock_file { write };
 allow vendor_xiaomi_dt2w sysfs_leds:file { getattr open read };
 
 # Allow SystemUI (platform_app) to control OCP8132 torch brightness slider
-type sysfs_torch_lake, fs_type, sysfs_type;
+type sysfs_torch_lake, fs_type, sysfs_type, mlstrustedobject;
 allow platform_app sysfs_torch_lake:file { getattr open read write };
 
 # Live denials from booted Infinity X 4.3
@@ -210,3 +210,56 @@ allow hal_audio_default sysfs_batteryinfo:dir { search };
 # Final live denials from booted infinity_b10
 allow mtk_hal_camera sysfs_therm:dir { search };
 allow mtk_hal_camera sysfs_therm:file { getattr open read };
+
+# Enforcing live denials from infinity_b13 (Wi-Fi, Fingerprint, Xiaomi HALs)
+# Wi-Fi (wpa_supplicant capability drop)
+allow hal_wifi_supplicant_default self:capability { setgid setuid };
+
+# Silead fingerprint data, properties, and optional extension hwservices
+type vendor_silead_data_file, file_type, data_file_type;
+allow hal_fingerprint_default vendor_silead_data_file:dir create_dir_perms;
+allow hal_fingerprint_default vendor_silead_data_file:file create_file_perms;
+
+vendor_internal_prop(vendor_fp_lake_prop)
+set_prop(hal_fingerprint_default, vendor_fp_lake_prop)
+get_prop(hal_fingerprint_default, vendor_fp_lake_prop)
+
+type vendor_fp_hwservice, hwservice_manager_type;
+allow hal_fingerprint_default vendor_fp_hwservice:hwservice_manager find;
+
+# Xiaomi vendor HALs reading hwservicemanager_prop
+get_prop(vendor_hal_displayfeature_xiaomi_default, hwservicemanager_prop)
+get_prop(vendor_hal_citsensorservice_xiaomi_default, hwservicemanager_prop)
+get_prop(hal_mfidoca_default, hwservicemanager_prop)
+get_prop(hal_mimd_default, hwservicemanager_prop)
+get_prop(hal_mlipay_default, hwservicemanager_prop)
+get_prop(hal_mtdservice_default, hwservicemanager_prop)
+get_prop(hal_tidaservice_default, hwservicemanager_prop)
+get_prop(hal_vsimapp_default, hwservicemanager_prop)
+
+# Additional Enforcing denials from infinity_b13
+allow hal_audio_default miev_device:chr_file { getattr open read write };
+allow hal_audio_default sysfs:file { getattr open read };
+allow hal_sensors_default sysfs:file { getattr open read write };
+allow hal_mimd_default proc_pressure_mem:file { getattr open read write };
+allow vendor_hal_displayfeature_xiaomi_default vndbinder_device:chr_file { getattr ioctl map open read write };
+allow mtk_hal_camera sysfs_sensor:dir { search };
+allow mtk_hal_camera sysfs:file { getattr open read };
+allow mtk_hal_power gpu_device:dir { search };
+allow mtk_hal_power thermal_core_data_file:dir { search };
+allow mi_thermald thermal_core_data_file:dir { search };
+allow mi_thermald sysfs_therm:file { watch };
+allow mi_thermald sysfs_devices_system_cpu:file { getattr open read write };
+allow mi_thermald property_socket:sock_file { write };
+allow mi_thermald init:unix_stream_socket { connectto };
+allow charge_logger self:netlink_kobject_uevent_socket { bind create getattr read };
+allow charge_logger kmsg_device:chr_file { getattr };
+allow hal_misys_vendor_default aee_exp_vendor_file:dir { getattr open read search };
+allow hal_misys_vendor_default block_device:dir { search };
+allow hal_misys_vendor_default kmsg_device:chr_file { getattr open read };
+get_prop(hal_misys_vendor_default, boot_status_prop)
+get_prop(hal_mrm_default, system_boot_reason_prop)
+binder_call(hal_mrm_default, servicemanager)
+binder_call(hal_micharge_default, servicemanager)
+binder_call(mtk_hal_jxnosfastswitch, servicemanager)
+binder_call(mtk_hal_nwk_opt, servicemanager)

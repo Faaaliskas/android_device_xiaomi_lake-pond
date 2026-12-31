@@ -123,3 +123,6 @@ service panel_color /vendor/bin/panelcolor_bin
 on post-fs-data
     start panel_color
 #BSP.Touch edit for panelcolor end
+
+on post-fs-data
+    restorecon_recursive /data/vendor/silead

@@ -2,3 +2,8 @@
 vendor.nfc.                                            u:object_r:vendor_nfc_mi_prop:s0
 ro.vendor.nfc.                                         u:object_r:vendor_nfc_mi_prop:s0
 ro.vendor.se.                                          u:object_r:vendor_nfc_mi_prop:s0
+
+# Silead fingerprint properties
+persist.vendor.sys.fp.                                 u:object_r:vendor_fp_lake_prop:s0
+vendor.fps_hal.                                        u:object_r:vendor_fp_lake_prop:s0
+vendor.silead.fp.                                      u:object_r:vendor_fp_lake_prop:s0
