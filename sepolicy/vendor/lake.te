@@ -206,3 +206,9 @@ allow mi_thermald sysfs_therm:dir { search };
 allow mi_thermald sysfs_batteryinfo:dir { search };
 allow vendor_xiaomi_dt2w sysfs_leds:dir { search };
 allow hal_audio_default sysfs_batteryinfo:dir { search };
+
+# Final live denials from booted infinity_b10
+allow mtk_hal_camera sysfs_therm:dir { search };
+allow mtk_hal_camera sysfs_therm:file { getattr open read };
+allow system_suspend sysfs:file { getattr open read };
+allow system_suspend sysfs_batteryinfo:file { getattr open read };
