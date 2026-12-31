@@ -225,7 +225,7 @@ set_prop(hal_fingerprint_default, vendor_fp_lake_prop)
 get_prop(hal_fingerprint_default, vendor_fp_lake_prop)
 
 type vendor_fp_hwservice, hwservice_manager_type;
-allow hal_fingerprint_default vendor_fp_hwservice:hwservice_manager find;
+allow hal_fingerprint_default vendor_fp_hwservice:hwservice_manager { add find };
 
 # Xiaomi vendor HALs reading hwservicemanager_prop
 get_prop(vendor_hal_displayfeature_xiaomi_default, hwservicemanager_prop)
@@ -263,3 +263,37 @@ binder_call(hal_mrm_default, servicemanager)
 binder_call(hal_micharge_default, servicemanager)
 binder_call(mtk_hal_jxnosfastswitch, servicemanager)
 binder_call(mtk_hal_nwk_opt, servicemanager)
+
+# Enforcing live denials from infinity_b14 (Fingerprint add, hwservicemanager binder, powerhal)
+binder_call(hal_fingerprint_default, hwservicemanager)
+binder_call(hal_mfidoca_default, hwservicemanager)
+binder_call(hal_mimd_default, hwservicemanager)
+binder_call(hal_mlipay_default, hwservicemanager)
+binder_call(hal_mtdservice_default, hwservicemanager)
+binder_call(hal_tidaservice_default, hwservicemanager)
+binder_call(hal_vsimapp_default, hwservicemanager)
+binder_call(vendor_hal_displayfeature_xiaomi_default, hwservicemanager)
+
+type vendor_citsensor_hwservice, hwservice_manager_type;
+allow vendor_hal_citsensorservice_xiaomi_default fwk_sensor_hwservice:hwservice_manager { find };
+allow vendor_hal_citsensorservice_xiaomi_default vendor_citsensor_hwservice:hwservice_manager { add find };
+
+allow mtk_hal_power dri_device:chr_file { getattr ioctl open read write };
+allow mtk_hal_power thermal_core_data_file:dir { open read search };
+
+allow mi_thermald thermal_core_data_file:dir { add_name open read search write };
+allow mi_thermald sysfs:file { getattr open read write };
+
+allow hal_mfidoca_default teei_client_device:chr_file { getattr ioctl map open read write };
+allow hal_mfidoca_default miev_device:chr_file { getattr open read write };
+allow hal_mlipay_default teei_client_device:chr_file { getattr ioctl map open read write };
+allow hal_mlipay_default miev_device:chr_file { getattr open read write };
+allow hal_mtdservice_default teei_client_device:chr_file { getattr ioctl map open read write };
+allow hal_mtdservice_default miev_device:chr_file { getattr open read write };
+allow hal_mtdservice_default widevine_drv_device:chr_file { getattr ioctl open read write };
+allow hal_mtdservice_default mnt_vendor_file:dir { search };
+
+allow hal_sensors_default sysfs_batteryinfo:dir { search };
+allow mtk_hal_camera sysfs_sensor:file { getattr open read };
+allow hal_misys_vendor_default aee_exp_vendor_file:file { getattr open read };
+allow lc_wifi_sar self:netlink_socket { bind create getattr read write };

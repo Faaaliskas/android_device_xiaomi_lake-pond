@@ -6,3 +6,5 @@ vendor.goodix.hardware.biometrics.fingerprint::IGoodixFingerprintDaemon         
 com.fingerprints.extension::IFingerprintEngineering                              u:object_r:vendor_fp_hwservice:s0
 com.fingerprints.extension::IFingerprintNavigation                               u:object_r:vendor_fp_hwservice:s0
 com.fingerprints.extension::IFingerprintSensorTest                               u:object_r:vendor_fp_hwservice:s0
+vendor.xiaomi.hardware.fingerprintextension::IXiaomiFingerprint                    u:object_r:vendor_fp_hwservice:s0
+vendor.xiaomi.sensor.citsensorservice::ICitSensorService                         u:object_r:vendor_citsensor_hwservice:s0
