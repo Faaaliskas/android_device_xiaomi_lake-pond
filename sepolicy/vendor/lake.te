@@ -297,3 +297,7 @@ allow hal_sensors_default sysfs_batteryinfo:dir { search };
 allow mtk_hal_camera sysfs_sensor:file { getattr open read };
 allow hal_misys_vendor_default aee_exp_vendor_file:file { getattr open read };
 allow lc_wifi_sar self:netlink_socket { bind create getattr read write };
+
+# Allow Silead fingerprint HAL to request CPU boost via MTK PowerHAL
+allow hal_fingerprint_default hal_power_hwservice:hwservice_manager { find };
+allow hal_fingerprint_default hal_power_service:service_manager { find };
