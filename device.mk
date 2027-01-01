@@ -12,6 +12,9 @@ PRODUCT_SHIPPING_API_LEVEL := 35
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
+# Virtual A/B (prevents Error 7 kNotEnoughSpace when flashing over stock HyperOS)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
     RUN_POSTINSTALL_system=true \
