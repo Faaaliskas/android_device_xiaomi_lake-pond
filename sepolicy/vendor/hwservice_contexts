@@ -9,3 +9,9 @@ com.fingerprints.extension::IFingerprintSensorTest                              
 vendor.xiaomi.hardware.fingerprintextension::IXiaomiFingerprint                    u:object_r:vendor_fp_hwservice:s0
 vendor.xiaomi.sensor.citsensorservice::ICitSensorService                         u:object_r:vendor_citsensor_hwservice:s0
 vendor.xiaomi.hardware.mfidoca::IFidoService                                     u:object_r:vendor_mfidoca_hwservice:s0
+vendor.xiaomi.hardware.displayfeature::IDisplayFeature                          u:object_r:vendor_displayfeature_hwservice:s0
+vendor.xiaomi.hardware.mimd::IMimd                                               u:object_r:vendor_mimd_hwservice:s0
+vendor.xiaomi.hardware.mlipay::IMlipayService                                    u:object_r:vendor_mlipay_hwservice:s0
+vendor.xiaomi.hardware.mtdservice::IMTService                                    u:object_r:vendor_mtdservice_hwservice:s0
+vendor.xiaomi.hardware.tidaservice::ITidaService                                 u:object_r:vendor_tidaservice_hwservice:s0
+vendor.xiaomi.hardware.vsimapp::IVSIMService                                     u:object_r:vendor_vsimapp_hwservice:s0

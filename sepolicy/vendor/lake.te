@@ -316,3 +316,23 @@ allow hal_micharge_default vendor_micharge_service:service_manager { add find };
 allow hal_misys_vendor_default vendor_misys_service:service_manager { add find };
 allow hal_misyscore_default vendor_misys_service:service_manager { add find };
 allow hal_mrm_default vendor_mrm_service:service_manager { add find };
+
+# Remaining Xiaomi HAL hwservices & crash-loop fixes from crdroid_b5
+type vendor_displayfeature_hwservice, hwservice_manager_type;
+type vendor_mimd_hwservice, hwservice_manager_type;
+type vendor_mlipay_hwservice, hwservice_manager_type;
+type vendor_mtdservice_hwservice, hwservice_manager_type;
+type vendor_tidaservice_hwservice, hwservice_manager_type;
+type vendor_vsimapp_hwservice, hwservice_manager_type;
+
+allow vendor_hal_displayfeature_xiaomi_default vendor_displayfeature_hwservice:hwservice_manager { add find };
+allow hal_mimd_default vendor_mimd_hwservice:hwservice_manager { add find };
+allow hal_mlipay_default vendor_mlipay_hwservice:hwservice_manager { add find };
+allow hal_mtdservice_default vendor_mtdservice_hwservice:hwservice_manager { add find };
+allow hal_tidaservice_default vendor_tidaservice_hwservice:hwservice_manager { add find };
+allow hal_vsimapp_default vendor_vsimapp_hwservice:hwservice_manager { add find };
+
+allow hal_mfidoca_default hidl_base_hwservice:hwservice_manager { add };
+allow vendor_hal_citsensorservice_xiaomi_default hidl_base_hwservice:hwservice_manager { add };
+allow hal_mtdservice_default persist_data_file:dir { getattr };
+binder_call(servicemanager, hal_misys_vendor_default)

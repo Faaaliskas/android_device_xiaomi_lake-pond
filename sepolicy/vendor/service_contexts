@@ -5,3 +5,5 @@ vendor.xiaomi.hardware.micharge.IMiCharge/default                       u:object
 vendor.xiaomi.hardware.misys.common.IMiSysImpl/default                  u:object_r:vendor_misys_service:s0
 vendor.xiaomi.hardware.misys.core.IMiSysCore/default                    u:object_r:vendor_misys_service:s0
 vendor.xiaomi.hardware.mrm.IMrm/default                                 u:object_r:vendor_mrm_service:s0
+vendor.xiaomi.hardware.mrm.IMiCertificate/default                          u:object_r:vendor_mrm_service:s0
+vendor.xiaomi.hardware.mtkblackbox.IMtkblackboxImpl/default                     u:object_r:vendor_misys_service:s0

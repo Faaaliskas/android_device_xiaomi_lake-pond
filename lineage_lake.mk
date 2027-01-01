@@ -29,3 +29,8 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 # Maintainer
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.lineage.maintainer=visEXE
+
+# Maintainer name for crDroid / LineageOS
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.crdroid.maintainer=visEXE \
+    ro.lineage.maintainer=visEXE
