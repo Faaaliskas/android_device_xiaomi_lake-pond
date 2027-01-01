@@ -299,7 +299,6 @@ allow hal_misys_vendor_default aee_exp_vendor_file:file { getattr open read };
 allow lc_wifi_sar self:netlink_socket { bind create getattr read write };
 
 # Allow Silead fingerprint HAL to request CPU boost via MTK PowerHAL
-allow hal_fingerprint_default hal_power_hwservice:hwservice_manager { find };
 allow hal_fingerprint_default hal_power_service:service_manager { find };
 
 # Stop Enforcing crash loops (fidoca, nwk_opt, jxnosfastswitch, micharge, misys, mrm)
