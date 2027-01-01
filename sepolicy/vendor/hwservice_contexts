@@ -8,3 +8,4 @@ com.fingerprints.extension::IFingerprintNavigation                              
 com.fingerprints.extension::IFingerprintSensorTest                               u:object_r:vendor_fp_hwservice:s0
 vendor.xiaomi.hardware.fingerprintextension::IXiaomiFingerprint                    u:object_r:vendor_fp_hwservice:s0
 vendor.xiaomi.sensor.citsensorservice::ICitSensorService                         u:object_r:vendor_citsensor_hwservice:s0
+vendor.xiaomi.hardware.mfidoca::IFidoService                                     u:object_r:vendor_mfidoca_hwservice:s0

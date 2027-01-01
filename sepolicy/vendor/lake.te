@@ -301,3 +301,20 @@ allow lc_wifi_sar self:netlink_socket { bind create getattr read write };
 # Allow Silead fingerprint HAL to request CPU boost via MTK PowerHAL
 allow hal_fingerprint_default hal_power_hwservice:hwservice_manager { find };
 allow hal_fingerprint_default hal_power_service:service_manager { find };
+
+# Stop Enforcing crash loops (fidoca, nwk_opt, jxnosfastswitch, micharge, misys, mrm)
+type vendor_mfidoca_hwservice, hwservice_manager_type;
+allow hal_mfidoca_default vendor_mfidoca_hwservice:hwservice_manager { add find };
+
+type vendor_mtk_nwk_opt_service, service_manager_type;
+type vendor_mtk_fastswitch_service, service_manager_type;
+type vendor_micharge_service, service_manager_type;
+type vendor_misys_service, service_manager_type;
+type vendor_mrm_service, service_manager_type;
+
+allow mtk_hal_nwk_opt vendor_mtk_nwk_opt_service:service_manager { add find };
+allow mtk_hal_jxnosfastswitch vendor_mtk_fastswitch_service:service_manager { add find };
+allow hal_micharge_default vendor_micharge_service:service_manager { add find };
+allow hal_misys_vendor_default vendor_misys_service:service_manager { add find };
+allow hal_misyscore_default vendor_misys_service:service_manager { add find };
+allow hal_mrm_default vendor_mrm_service:service_manager { add find };
