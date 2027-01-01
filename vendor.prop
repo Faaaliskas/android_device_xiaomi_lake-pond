@@ -401,3 +401,8 @@ telephony.lteOnCdmaDevice=1
 
 # Display proper SoC marketing name
 ro.soc.model=MediaTek Helio G81 Ultra
+
+# Codec2 hardware HAL (matches stock HyperOS vendor/build.prop)
+media.c2.hal.selection=aidl
+debug.stagefright.c2inputsurface=-1
+media.c2.dmabuf.padding=3072
