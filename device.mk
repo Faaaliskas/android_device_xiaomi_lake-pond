@@ -120,3 +120,7 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 # Use AOSP LatinIME keyboard (avoids crashing Gboard preload)
 PRODUCT_PACKAGES += \
     LatinIME
+
+# OCP8132 software PWM flashlight driver (100 Hz default)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/ocp8132_pwm.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/ocp8132_pwm.ko
