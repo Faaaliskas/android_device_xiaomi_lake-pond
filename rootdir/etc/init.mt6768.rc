@@ -1062,3 +1062,19 @@ on property:sys.boot_completed=1
     chmod 0666 /sys/kernel/ocp8132_pwm/brightness
     chown system system /sys/kernel/ocp8132_pwm/freq_hz
     chmod 0664 /sys/kernel/ocp8132_pwm/freq_hz
+
+# Dynamic ZRAM size selection (controlled from Developer Options -> RAM Expansion)
+on property:persist.sys.zram.size=0
+    exec_background /system/bin/sh -c "swapoff /dev/block/zram0 2>/dev/null; echo 1 > /sys/block/zram0/reset"
+
+on property:persist.sys.zram.size=2g
+    exec_background /system/bin/sh -c "swapoff /dev/block/zram0 2>/dev/null; echo 1 > /sys/block/zram0/reset; echo lz4 > /sys/block/zram0/comp_algorithm; echo 2147483648 > /sys/block/zram0/disksize; mkswap /dev/block/zram0; swapon /dev/block/zram0"
+
+on property:persist.sys.zram.size=4g
+    exec_background /system/bin/sh -c "swapoff /dev/block/zram0 2>/dev/null; echo 1 > /sys/block/zram0/reset; echo lz4 > /sys/block/zram0/comp_algorithm; echo 4294967296 > /sys/block/zram0/disksize; mkswap /dev/block/zram0; swapon /dev/block/zram0"
+
+on property:persist.sys.zram.size=6g
+    exec_background /system/bin/sh -c "swapoff /dev/block/zram0 2>/dev/null; echo 1 > /sys/block/zram0/reset; echo lz4 > /sys/block/zram0/comp_algorithm; echo 6442450944 > /sys/block/zram0/disksize; mkswap /dev/block/zram0; swapon /dev/block/zram0"
+
+on property:persist.sys.zram.size=8g
+    exec_background /system/bin/sh -c "swapoff /dev/block/zram0 2>/dev/null; echo 1 > /sys/block/zram0/reset; echo lz4 > /sys/block/zram0/comp_algorithm; echo 8589934592 > /sys/block/zram0/disksize; mkswap /dev/block/zram0; swapon /dev/block/zram0"

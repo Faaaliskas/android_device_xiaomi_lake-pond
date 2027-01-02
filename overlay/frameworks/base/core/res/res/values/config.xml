@@ -27,4 +27,12 @@
 
     <!-- Navigation bar -->
     <bool name="config_showNavigationBar">true</bool>
+
+    <!-- VoLTE / IMS / ViLTE / VoWiFi (MediaTek MT6768, matches gale/emerald) -->
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_device_vt_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
+    <bool name="config_dynamic_bind_ims">true</bool>
+    <string translatable="false" name="config_ims_mmtel_package">com.mediatek.ims</string>
+    <string translatable="false" name="config_ims_rcs_package">com.mediatek.ims</string>
 </resources>

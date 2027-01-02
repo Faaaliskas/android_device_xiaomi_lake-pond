@@ -124,3 +124,9 @@ PRODUCT_PACKAGES += \
 # OCP8132 software PWM flashlight driver (100 Hz default)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/ocp8132_pwm.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/ocp8132_pwm.ko
+
+# VoLTE / IMS (matches gale/emerald + stock HyperOS)
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
+    $(LOCAL_PATH)/configs/ims/com.mediatek.ims.config.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/com.mediatek.ims.config.xml \
+    $(LOCAL_PATH)/configs/ims/privapp-permissions-mediatek-ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-mediatek-ims.xml
